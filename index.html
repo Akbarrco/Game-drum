@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Akbar Ganteng</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:black;
+  overflow:hidden;
+  touch-action:manipulation;
+  font-family:Arial,sans-serif;
+}
+
+/* BLOK PORTRAIT */
+@media (orientation:portrait){
+  body::before{
+    content:"𝙋𝙪𝙩𝙖𝙧 𝙃𝙋 𝙠𝙚 𝙇𝙖𝙣𝙙𝙨𝙘𝙖𝙥𝙚🔄";
+    position:fixed;
+    inset:0;
+    background:black;
+    color:white;
+    font-size:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+  }
+}
+
+/* KIT */
+.kit{
+  position:fixed;
+  inset:0;
+}
+
+/* UMUM */
+.drum{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  user-select:none;
+}
+
+.drum img{
+  width:100%;
+  transition:.05s;
+}
+
+.drum:active img{
+  transform:scale(.94);
+  filter:brightness(1.3);
+}
+
+.label{
+  position:absolute;
+  bottom:6px;
+  width:100%;
+  font-size:13px;
+  font-weight:bold;
+  color:white;
+  text-shadow:0 0 6px black;
+}
+
+/* UKURAN */
+.cymbal{ width:14vw; max-width:160px }
+.tom{ width:15vw; max-width:180px }
+.snare{ width:15vw; max-width:180px }
+.kick{ width:17vw; max-width:210px }
+
+/* POSISI */
+.crashL{ left:10%; top:12% }
+.splash{ left:25%; top:8% }
+.crashR{ left:85%; top:12% }
+
+.hihat{ left:12%; top:50% }
+.tom1{ left:52%; top:29% }
+.ride{ left:88%; top:50% }
+
+.tom2{ left:36%; top:35% }
+.tom3{ left:68%; top:35% }
+
+.snarePos{ left:50%; top:70% }
+
+.kickL{ left:35%; top:88% }
+.kickR{ left:65%; top:88% }
+</style>
+</head>
+
+<body>
+
+<div class="kit">
+
+<div class="drum cymbal crashL" onpointerdown="play('crash')">
+<img src="crash.png"><div class="label">CRASH</div></div>
+
+<div class="drum cymbal splash" onpointerdown="play('splash')">
+<img src="splash.png"><div class="label">SPLASH</div></div>
+
+<div class="drum cymbal crashR" onpointerdown="play('crash')">
+<img src="crash.png"><div class="label">CRASH</div></div>
+
+<div class="drum cymbal hihat" onpointerdown="play('hihat')">
+<img src="hihat.png"><div class="label">HI-HAT</div></div>
+
+<div class="drum tom tom1" onpointerdown="play('tom1')">
+<img src="tom1.png"><div class="label">TOM 1</div></div>
+
+<div class="drum cymbal ride" onpointerdown="play('ride')">
+<img src="ride.png"><div class="label">RIDE</div></div>
+
+<div class="drum tom tom2" onpointerdown="play('tom2')">
+<img src="tom2.png"><div class="label">TOM 2</div></div>
+
+<div class="drum tom tom3" onpointerdown="play('tom3')">
+<img src="tom3.png"><div class="label">TOM 3</div></div>
+
+<div class="drum snare snarePos" onpointerdown="play('snare')">
+<img src="snare.png"><div class="label">SNARE</div></div>
+
+<div class="drum kick kickL" onpointerdown="play('kick')">
+<img src="kick.png"><div class="label">KICK</div></div>
+
+<div class="drum kick kickR" onpointerdown="play('kick')">
+<img src="kick.png"><div class="label">KICK</div></div>
+
+</div>
+
+<!-- AUDIO -->
+<audio id="kick" src="kick.wav"></audio>
+<audio id="snare" src="snare.wav"></audio>
+
+<audio id="tom1" src="tom1.wav"></audio>
+<audio id="tom2" src="tom2.wav"></audio>
+<audio id="tom3" src="tom3.wav"></audio>
+
+<audio id="crash" src="crash.wav"></audio>
+<audio id="hihat" src="hihat.wav"></audio>
+<audio id="ride" src="ride.wav"></audio>
+<audio id="splash" src="splash.wav"></audio>
+
+<script>
+function play(id){
+  const s = document.getElementById(id);
+  if(!s) return;
+  s.currentTime = 0;
+  s.play();
+  navigator.vibrate?.(20);
+}
+
+/* FULLSCREEN */
+document.body.addEventListener("pointerdown",()=>{
+  document.documentElement.requestFullscreen?.();
+},{once:true});
+</script>
+
+</body>
+</html>
